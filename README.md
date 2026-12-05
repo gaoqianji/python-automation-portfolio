@@ -25,6 +25,22 @@
 > **★exe** = 已打包成单文件 exe，客户电脑不用装 Python
 > **四个项目零依赖或轻依赖**，clone 下来装完库就能跑
 
+---
+
+## 📦 直接下载 exe（不用装 Python）
+
+**[→ 下载页 Release v1.0.0](https://github.com/gaoqianji/python-automation-portfolio/releases/tag/v1.0.0)**
+
+| 文件 | 大小 | 说明 |
+|---|---|---|
+| [GitHub-Scraper.exe](https://github.com/gaoqianji/python-automation-portfolio/releases/download/v1.0.0/GitHub-Scraper.exe) | 10.9 MB | 采集 GitHub 仓库数据 |
+| [Excel-Report-Generator.exe](https://github.com/gaoqianji/python-automation-portfolio/releases/download/v1.0.0/Excel-Report-Generator.exe) | 42.3 MB | 合并多个 Excel 生成汇总报表 |
+| [PDF-Table-Extractor-Lite.exe](https://github.com/gaoqianji/python-automation-portfolio/releases/download/v1.0.0/PDF-Table-Extractor-Lite.exe) | 53.9 MB | 提取文字版 PDF 表格 |
+| [PDF-Table-Extractor-OCR.exe](https://github.com/gaoqianji/python-automation-portfolio/releases/download/v1.0.0/PDF-Table-Extractor-OCR.exe) | 134.2 MB | 含扫描件 OCR |
+
+> 双击即用，无需安装任何东西。SmartScreen 提示时点「更多信息」→「仍要运行」。
+> 使用说明见 [客户交付包说明.md](客户交付包说明.md)
+
 ## 目录结构
 
 ```
