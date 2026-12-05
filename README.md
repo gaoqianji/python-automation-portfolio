@@ -1,6 +1,6 @@
 # Python 自动化开发 · 作品集
 
-> 四个可直接运行的项目，覆盖数据采集、Excel 自动化、文件批处理、UI 还原四大高频外包场景。
+> 七个可直接运行的项目，覆盖数据采集、Excel 自动化、文件批处理、UI 还原、PDF 提取等高频外包场景。
 > 每个项目都经过实测验证，附带真实运行日志和产物，不是"示例代码"。
 
 ![作品集预览](作品集预览.png)
@@ -13,12 +13,17 @@
 
 | 项目 | 技术栈 | 解决什么问题 | 实测结果 | 依赖 |
 |---|---|---|---|---|
-| [GitHub 数据采集器](01-spider/) | urllib / 断点续传 | 网页数据采集、竞品分析 | 60 条数据，含限流自动恢复 | **零依赖** |
-| [Excel 批量报表生成器](02-excel/) | pandas / openpyxl | 多表合并、清洗、汇总 | 4 表合并 219 行，输出 6 sheet | pandas, openpyxl |
+| [GitHub 数据采集器](01-spider/) | urllib / 断点续传 | 网页数据采集、竞品分析 | 60 条数据，含限流自动恢复 | **零依赖** ★GUI ★exe |
+| [Excel 批量报表生成器](02-excel/) | pandas / openpyxl | 多表合并、清洗、汇总 | 4 表合并 219 行，输出 6 sheet | pandas ★GUI ★exe |
 | [文件自动整理机器人](03-organizer/) | pathlib / shutil | 下载目录自动分类归档 | 12 文件 100% 正确归类 | **零依赖** |
 | [UI 截图还原](04-ui-restore/) | CDP / 像素对比 | 照设计稿还原网页，可验证还原度 | 差异率 19.32% → **8.23%** | — |
+| [业务报表汇总任务](05-report-task/) | pandas / SQL | 双口径汇总 + 定时任务 + 失败重跑 | 4 sheet 报表，含字段对照表 | pandas |
+| [MQTT 设备采集](06-mqtt-collector/) | paho-mqtt | 报文解析、去重、断线补传 | 200 报文，去重率 4.6% | paho-mqtt |
+| [PDF 表格提取](07-pdf-to-excel/) | pdfplumber / pandas | 批量提取 PDF 表格为 Excel | 中文完整提取，多表分 sheet | pdfplumber |
 
-> **四个项目里两个零依赖**（爬虫、文件整理器只用 Python 标准库），clone 下来直接 `python xxx.py` 就能跑，不用 `pip install` 任何东西。
+> **★GUI** = 带图形界面，非技术用户双击即用
+> **★exe** = 已打包成单文件 exe，客户电脑不用装 Python
+> **四个项目零依赖或轻依赖**，clone 下来装完库就能跑
 
 ## 目录结构
 
@@ -49,6 +54,9 @@ portfolio/
     ├── 还原结果_tailwind.png         # 还原结果
     ├── 方法论.md                     # 完整工作流
     └── README.md
+├── 05-report-task/       # 业务报表汇总任务
+├── 06-mqtt-collector/    # MQTT 设备数据采集
+└── 07-pdf-to-excel/      # PDF 表格提取
 ```
 
 > `demo-output/` 里的两个文件是真实运行的输出，特意保留；中间产物（`data/`、`test_downloads/`、`.spider_state.json`、`.organizer_*.log`）都可一键重新生成，已写进 `.gitignore`。
