@@ -20,6 +20,22 @@
 
 ## 快速开始
 
+### 方式一：图形界面（推荐给财务/行政）
+
+```bash
+pip install pandas openpyxl
+python gui.py
+```
+
+不用记命令：
+1. 选一个装 Excel 的文件夹
+2. 点「开始生成报表」
+3. 完成后自动弹出报表
+
+有「生成示例数据试试」按钮，可以先体验效果再上手真实数据。
+
+### 方式二：命令行
+
 ```bash
 # 安装依赖
 pip install pandas openpyxl

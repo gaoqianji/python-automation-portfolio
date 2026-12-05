@@ -18,6 +18,21 @@
 
 ## 快速开始
 
+### 方式一：图形界面（推荐给非技术用户）
+
+```bash
+python gui.py
+```
+
+双击即用，不需要记命令：
+- 填关键词、选页数、选格式
+- 点「开始采集」，实时看日志
+- 完成后点「打开结果文件夹」
+
+**零额外依赖** —— tkinter 是 Python 自带的。
+
+### 方式二：命令行
+
 ```bash
 # 基础用法：采集 3 页
 python github_spider.py --keyword "web scraping" --pages 3

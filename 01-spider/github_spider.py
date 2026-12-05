@@ -109,15 +109,23 @@ def parse_item(raw):
     return row
 
 
-def crawl(keyword, pages, per_page=30, resume=True):
-    """主抓取流程：按页遍历，支持断点续传"""
+def crawl(keyword, pages, per_page=30, resume=True, on_log=None):
+    """主抓取流程：按页遍历，支持断点续传
+
+    on_log: 可选回调，GUI 用来实时显示进度（默认用 logging）
+    """
+    def emit(msg):
+        log.info(msg)
+        if on_log:
+            on_log(msg)
+
     state = load_state() if resume else {"done_pages": [], "items": []}
     done = set(state["done_pages"])
     items = state["items"]
 
     for page in range(1, pages + 1):
         if page in done:
-            log.info(f"第 {page} 页已抓过，跳过（断点续传）")
+            emit(f"第 {page} 页已抓过，跳过（断点续传）")
             continue
 
         q = urllib.parse.urlencode({
@@ -128,17 +136,17 @@ def crawl(keyword, pages, per_page=30, resume=True):
             "page": page,
         })
         url = f"{API}?{q}"
-        log.info(f"抓取第 {page}/{pages} 页: {keyword}")
+        emit(f"抓取第 {page}/{pages} 页: {keyword}")
 
         try:
             data = fetch(url)
         except RuntimeError as e:
-            log.error(str(e))
+            emit(f"错误: {e}")
             break
 
         batch = data.get("items", [])
         if not batch:
-            log.info("没有更多数据，提前结束")
+            emit("没有更多数据，提前结束")
             break
 
         for raw in batch:
@@ -149,7 +157,7 @@ def crawl(keyword, pages, per_page=30, resume=True):
         state["done_pages"] = sorted(done)
         state["items"] = items
         save_state(state)
-        log.info(f"  累计 {len(items)} 条")
+        emit(f"  累计 {len(items)} 条")
 
         # 礼貌延迟：未认证 API 建议 ≥1s/请求
         time.sleep(1.2)

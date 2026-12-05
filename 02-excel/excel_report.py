@@ -62,8 +62,12 @@ def make_demo_data(folder, files=4):
 
 
 # ---------- 2. 合并 ----------
-def merge_files(folder):
+def merge_files(folder, on_log=None):
     """扫描目录合并所有 Excel。表头不一致的也能对齐（按列名取交集）"""
+    def emit(msg):
+        print(msg)
+        if on_log:
+            on_log(msg)
     files = glob.glob(os.path.join(folder, "*.xlsx")) + glob.glob(os.path.join(folder, "*.xls"))
     files = [f for f in files if not os.path.basename(f).startswith("~$")]  # 跳过 Excel 临时文件
 
@@ -76,21 +80,25 @@ def merge_files(folder):
             df = pd.read_excel(f)
             df["来源文件"] = os.path.basename(f)
             frames.append(df)
-            print(f"  读取 {os.path.basename(f)}: {len(df)} 行 × {len(df.columns)} 列")
+            emit(f"  读取 {os.path.basename(f)}: {len(df)} 行 × {len(df.columns)} 列")
         except Exception as e:
-            print(f"  [跳过] {os.path.basename(f)}: {e}")
+            emit(f"  [跳过] {os.path.basename(f)}: {e}")
 
     if not frames:
         raise ValueError("没有成功读取任何文件")
 
     merged = pd.concat(frames, ignore_index=True)
-    print(f"合并后: {len(merged)} 行")
+    emit(f"合并后: {len(merged)} 行")
     return merged
 
 
 # ---------- 3. 清洗 ----------
-def clean(df):
+def clean(df, on_log=None):
     """清洗：去空行、去重、类型转换、异常值处理"""
+    def emit(msg):
+        print(msg)
+        if on_log:
+            on_log(msg)
     before = len(df)
 
     # 去掉全空行
@@ -120,13 +128,17 @@ def clean(df):
     if all(c in df.columns for c in ["数量", "单价"]):
         df["金额"] = (df["数量"] * df["单价"]).round(2)
 
-    print(f"清洗: {before} 行 -> {len(df)} 行（去掉 {before-len(df)} 行）")
+    emit(f"清洗: {before} 行 -> {len(df)} 行（去掉 {before-len(df)} 行）")
     return df
 
 
 # ---------- 4. 汇总 ----------
-def summarize(df):
+def summarize(df, on_log=None):
     """多维度汇总，返回 dict[sheet名] = DataFrame"""
+    def emit(msg):
+        print(msg)
+        if on_log:
+            on_log(msg)
     out = {}
 
     if "日期" in df.columns and "金额" in df.columns:
@@ -214,8 +226,12 @@ def style_sheet(ws, df, add_total=False):
     ws.freeze_panes = "A2"  # 冻结表头
 
 
-def write_report(df, summaries, out_path):
+def write_report(df, summaries, out_path, on_log=None):
     """写多 sheet 报表"""
+    def emit(msg):
+        print(msg)
+        if on_log:
+            on_log(msg)
     with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
         # 明细（最多 5 万行，避免文件过大）
         detail = df.head(50000)
@@ -244,8 +260,8 @@ def write_report(df, summaries, out_path):
         style_sheet(writer.sheets["概览"], overview)
         writer.sheets["概览"].sheet_properties.tabColor = "2E5C8A"
 
-    print(f"\n报表已生成: {out_path}")
-    print(f"  包含 {len(summaries)+2} 个 sheet")
+    emit(f"报表已生成: {out_path}")
+    emit(f"  包含 {len(summaries)+2} 个 sheet")
 
 
 def main():
