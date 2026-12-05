@@ -11,12 +11,14 @@
 
 ## Projects
 
-| Project | Stack | Solves | Verified result |
-|---|---|---|---|
-| [GitHub Data Scraper](01-spider/) | urllib / resumable crawl | Web data collection, competitor analysis | 60 records, auto-recovered from rate limit |
-| [Excel Batch Report Generator](02-excel/) | pandas / openpyxl | Multi-file merge, cleaning, aggregation | 4 files → 219 rows, 6 sheets output |
-| [File Organizer Bot](03-organizer/) | pathlib / shutil | Auto-sort download folders | 12 files, 100% correctly classified |
-| [UI Screenshot Restoration](04-ui-restore/) | CDP / pixel diff | Rebuild web pages from screenshots, verifiable | Diff rate 19.32% → **8.23%** |
+| Project | Stack | Solves | Verified result | Deps |
+|---|---|---|---|---|
+| [GitHub Data Scraper](01-spider/) | urllib / resumable crawl | Web data collection, competitor analysis | 60 records, auto-recovered from rate limit | **None** |
+| [Excel Batch Report Generator](02-excel/) | pandas / openpyxl | Multi-file merge, cleaning, aggregation | 4 files → 219 rows, 6 sheets output | pandas, openpyxl |
+| [File Organizer Bot](03-organizer/) | pathlib / shutil | Auto-sort download folders | 12 files, 100% correctly classified | **None** |
+| [UI Screenshot Restoration](04-ui-restore/) | CDP / pixel diff | Rebuild web pages from screenshots, verifiable | Diff rate 19.32% → **8.23%** | — |
+
+> **Two of four projects have zero dependencies** (scraper, file organizer — Python stdlib only). Clone and run `python xxx.py` directly, no `pip install` needed.
 
 ## What I can do for you
 
