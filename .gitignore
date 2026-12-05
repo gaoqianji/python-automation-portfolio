@@ -1,0 +1,38 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---------- 运行时状态 / 日志（脚本自己生成，不该进仓库） ----------
+.spider_state.json
+.organizer_*.log
+*.log
+
+# ---------- 演示中间产物（可随时用脚本重新生成） ----------
+# 注意：demo-output/ 里保留的两个实测产物是故意提交的，不要忽略
+02-excel/data/
+03-organizer/test_downloads/
+
+# ---------- Office 临时文件 ----------
+~$*
+*.tmp
+
+# ---------- 系统垃圾 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------- 编辑器 ----------
+.vscode/
+.idea/
+*.swp
+*~

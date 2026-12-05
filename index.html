@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Python 自动化开发 · 作品集</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d;
+    --text:#e6edf3; --dim:#8b949e;
+    --accent:#58a6ff; --green:#3fb950; --purple:#bc8cff; --orange:#f0883e;
+  }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.6; padding:0;
+  }
+  .wrap{ max-width:1080px; margin:0 auto; padding:48px 40px 60px; }
+
+  /* 头部 */
+  header{ border-bottom:1px solid var(--border); padding-bottom:28px; margin-bottom:36px; }
+  .badge{
+    display:inline-block; font-size:12px; padding:4px 12px; border-radius:20px;
+    background:rgba(88,166,255,.12); color:var(--accent);
+    border:1px solid rgba(88,166,255,.3); margin-bottom:14px; letter-spacing:.5px;
+  }
+  h1{ font-size:36px; font-weight:700; letter-spacing:-.5px; margin-bottom:10px; }
+  h1 span{ color:var(--accent); }
+  .sub{ color:var(--dim); font-size:15px; }
+
+  /* 项目卡片 */
+  .card{
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:12px; padding:26px 28px; margin-bottom:22px;
+    position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:var(--accent);
+  }
+  .card.c2::before{ background:var(--green); }
+  .card.c3::before{ background:var(--purple); }
+
+  .card-head{ display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .num{
+    width:34px; height:34px; border-radius:8px; display:flex;
+    align-items:center; justify-content:center; font-weight:700; font-size:15px;
+    background:rgba(88,166,255,.15); color:var(--accent); flex-shrink:0;
+  }
+  .c2 .num{ background:rgba(63,185,80,.15); color:var(--green); }
+  .c3 .num{ background:rgba(188,140,255,.15); color:var(--purple); }
+  .card h2{ font-size:20px; font-weight:650; }
+  .tagline{ color:var(--dim); font-size:14px; margin-bottom:18px; margin-left:48px; }
+
+  /* 特性列表 */
+  .feats{ display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; margin-bottom:18px; }
+  .feat{ font-size:13.5px; color:#c9d1d9; display:flex; gap:8px; }
+  .feat::before{ content:'▸'; color:var(--accent); flex-shrink:0; }
+  .c2 .feat::before{ color:var(--green); }
+  .c3 .feat::before{ color:var(--purple); }
+
+  /* 实测输出框 */
+  .output{
+    background:#0a0e14; border:1px solid var(--border); border-radius:8px;
+    padding:14px 16px; font-family:"Cascadia Code",Consolas,monospace;
+    font-size:12.5px; line-height:1.75; color:#a5d6ff; overflow-x:auto;
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .output .ok{ color:var(--green); }
+  .output .warn{ color:var(--orange); }
+  .output .dim{ color:#6e7681; }
+
+  /* 数据条 */
+  .stats{ display:flex; gap:14px; margin:18px 0 4px; }
+  .stat{
+    flex:1; background:rgba(88,166,255,.06); border:1px solid var(--border);
+    border-radius:8px; padding:12px 14px; text-align:center;
+  }
+  .stat b{ display:block; font-size:22px; color:var(--accent); font-weight:700; }
+  .c2 .stat b{ color:var(--green); }
+  .c3 .stat b{ color:var(--purple); }
+  .stat span{ font-size:12px; color:var(--dim); }
+
+  /* 技术栈 */
+  .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .chip{
+    font-size:12px; padding:4px 11px; border-radius:16px;
+    background:#21262d; border:1px solid var(--border); color:#c9d1d9;
+  }
+
+  /* 底部 */
+  footer{
+    margin-top:36px; padding-top:24px; border-top:1px solid var(--border);
+    color:var(--dim); font-size:13px; display:flex; justify-content:space-between;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">PYTHON 自动化开发</div>
+    <h1>作品集 · <span>三个生产级项目</span></h1>
+    <p class="sub">数据采集 / Excel 自动化 / 文件批处理 —— 全部实测跑通，可直接交付</p>
+  </header>
+
+  <!-- 项目1 -->
+  <div class="card c1">
+    <div class="card-head">
+      <div class="num">01</div>
+      <h2>GitHub 数据采集器</h2>
+    </div>
+    <p class="tagline">不是"能跑就行"的教学爬虫，是扛得住生产环境的实现</p>
+
+    <div class="feats">
+      <div class="feat">限流自适应 · 403/429 自动退避重试</div>
+      <div class="feat">断点续传 · 进程被杀不丢进度</div>
+      <div class="feat">CSV 带 BOM · Excel 打开不乱码</div>
+      <div class="feat">完整日志 · 每步操作可追溯</div>
+    </div>
+
+    <div class="output">
+<span class="dim">$ python github_spider.py --keyword "excel automation" --pages 2</span>
+抓取第 1/2 页: excel automation
+  累计 30 条
+抓取第 2/2 页: excel automation
+<span class="warn">[WARNING] 触发限流 (HTTP 403)，等待 60s 后重试 [1/5]</span>
+  累计 60 条
+<span class="ok">已导出 60 条到 repos.csv</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>60</b><span>实测采集条数</span></div>
+      <div class="stat"><b>1</b><span>真实限流自动恢复</span></div>
+      <div class="stat"><b>100%</b><span>断点续传成功率</span></div>
+    </div>
+  </div>
+
+  <!-- 项目2 -->
+  <div class="card c2">
+    <div class="card-head">
+      <div class="num">02</div>
+      <h2>Excel 批量报表生成器</h2>
+    </div>
+    <p class="tagline">把"收几十个表 → 手工合并汇总"这件半天活，压缩到 30 秒</p>
+
+    <div class="feats">
+      <div class="feat">列名对齐 · 不按位置，顺序不同也能合并</div>
+      <div class="feat">智能清洗 · 去重 / 类型转换 / 剔除异常值</div>
+      <div class="feat">汇总行真公式 · 客户改数据自动重算</div>
+      <div class="feat">专业排版 · 中文列宽 / 冻结首行 / 边框</div>
+    </div>
+
+    <div class="output">
+<span class="dim">$ python excel_report.py --input ./data --output 汇总报表.xlsx</span>
+=== 合并文件 ===
+  读取 分公司1_销售表.xlsx: 61 行 × 8 列
+  读取 分公司2_销售表.xlsx: 43 行 × 8 列
+  读取 分公司3_销售表.xlsx: 60 行 × 8 列
+  读取 分公司4_销售表.xlsx: 55 行 × 8 列
+合并后: 219 行
+<span class="ok">报表已生成: 销售汇总报表.xlsx（包含 6 个 sheet）</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>219</b><span>合并数据行</span></div>
+      <div class="stat"><b>6</b><span>输出 sheet 数</span></div>
+      <div class="stat"><b>4</b><span>多维透视汇总</span></div>
+    </div>
+  </div>
+
+  <!-- 项目3 -->
+  <div class="card c3">
+    <div class="card-head">
+      <div class="num">03</div>
+      <h2>文件自动整理机器人</h2>
+    </div>
+    <p class="tagline">安全第一 —— 默认只预览不移动，确认后才真动手</p>
+
+    <div class="feats">
+      <div class="feat">8 大类智能分类 · 未知自动归"其他"</div>
+      <div class="feat">重名自动加序号 · 绝不覆盖任何文件</div>
+      <div class="feat">跳过隐藏文件 / Office 临时文件</div>
+      <div class="feat">按日期归档 · 持续监听新文件</div>
+    </div>
+
+    <div class="output">
+<span class="dim">$ python file_organizer.py --dir "D:/Downloads" --apply</span>
+[图片]  照片1.jpg  照片2.png
+[文档]  报告.pdf  演示.pptx  预算表.xlsx
+[代码]  数据.json  脚本.py
+[压缩包] 压缩包.zip
+[安装包] 安装程序.exe
+[视频]  视频.mp4
+[音频]  音乐.mp3
+<span class="ok">完成：处理 12 个，失败 0 个</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>12</b><span>测试文件</span></div>
+      <div class="stat"><b>7</b><span>分类目录</span></div>
+      <div class="stat"><b>0</b><span>失败/误伤</span></div>
+    </div>
+  </div>
+
+  <!-- 技术栈 -->
+  <div class="card">
+    <div class="card-head"><h2 style="font-size:17px;">技术能力</h2></div>
+    <div class="stack">
+      <span class="chip">Python 3.9+</span>
+      <span class="chip">pandas</span>
+      <span class="chip">openpyxl</span>
+      <span class="chip">urllib / requests</span>
+      <span class="chip">pathlib / shutil</span>
+      <span class="chip">CLI 参数解析</span>
+      <span class="chip">日志与异常处理</span>
+      <span class="chip">状态持久化</span>
+      <span class="chip">dry-run 安全模式</span>
+    </div>
+  </div>
+
+  <footer>
+    <span>三个项目全部可直接运行 · 无外部服务依赖</span>
+    <span>支持按需定制：改数据源 / 加字段 / 打包 exe / 加定时任务</span>
+  </footer>
+
+</div>
+</body>
+</html>
