@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>还原练习 2</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background:#0d1117;
+    color:#e6edf3;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+    width:1120px;
+  }
+
+  .wrap{ padding:48px 40px 0; }
+
+  /* 徽章 */
+  .badge{
+    display:inline-block;
+    font-size:12px;
+    padding:4px 12px;
+    border-radius:20px;
+    background:rgba(88,166,255,.12);
+    color:#58a6ff;
+    border:1px solid rgba(88,166,255,.3);
+    margin-bottom:14px;
+    letter-spacing:.5px;
+  }
+
+  /* 主标题 */
+  h1{
+    font-size:36px;
+    font-weight:700;
+    letter-spacing:-.5px;
+    margin-bottom:10px;
+    color:#e6edf3;
+  }
+  h1 span{ color:#58a6ff; }
+
+  .sub{
+    color:#8b949e;
+    font-size:15px;
+    margin-bottom:36px;
+  }
+
+  /* 卡片 */
+  .card{
+    background:#161b22;
+    border:1px solid #30363d;
+    border-radius:12px;
+    padding:26px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:#58a6ff;
+  }
+
+  .card-head{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:6px;
+  }
+  .num{
+    width:34px; height:34px;
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+    background:rgba(88,166,255,.15);
+    color:#58a6ff;
+    flex-shrink:0;
+  }
+  .card h2{
+    font-size:20px; font-weight:650;
+  }
+  .tagline{
+    color:#8b949e;
+    font-size:14px;
+    margin-bottom:18px;
+    margin-left:48px;
+  }
+
+  /* 特性两列 */
+  .feats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 20px;
+    margin-bottom:18px;
+  }
+  .feat{
+    font-size:13.5px;
+    color:#c9d1d9;
+    display:flex; gap:8px;
+  }
+  .feat::before{
+    content:'▸';
+    color:#58a6ff;
+    flex-shrink:0;
+  }
+
+  /* 代码块 */
+  .output{
+    background:#0a0e14;
+    border:1px solid #30363d;
+    border-radius:8px;
+    padding:14px 16px;
+    font-family:"Cascadia Code",Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.75;
+    color:#a5d6ff;
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+  .output .ok{ color:#3fb950; }
+  .output .warn{ color:#f0883e; }
+  .output .dim{ color:#6e7681; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="badge">PYTHON 自动化开发</div>
+  <h1>作品集 · <span>三个生产级项目</span></h1>
+  <p class="sub">数据采集 / Excel 自动化 / 文件批处理 —— 全部实测跑通，可直接交付</p>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="num">01</div>
+      <h2>GitHub 数据采集器</h2>
+    </div>
+    <p class="tagline">不是"能跑就行"的教学爬虫，是扛得住生产环境的实现</p>
+
+    <div class="feats">
+      <div class="feat">限流自适应 · 403/429 自动退避重试</div>
+      <div class="feat">断点续传 · 进程被杀不丢进度</div>
+      <div class="feat">CSV 带 BOM · Excel 打开不乱码</div>
+      <div class="feat">完整日志 · 每步操作可追溯</div>
+    </div>
+
+    <div class="output"><span class="dim">$ python github_spider.py --keyword "excel automation" --pages 2</span>
+抓取第 1/2 页: excel automation
+  累计 30 条
+抓取第 2/2 页: excel automation
+<span class="warn">[WARNING] 触发限流 (HTTP 403)，等待 60s 后重试 [1/5]</span>
+  累计 60 条
+<span class="ok">已导出 60 条到 repos.csv</span></div>
+  </div>
+
+</div>
+</body>
+</html>

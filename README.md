@@ -1,6 +1,6 @@
 # Python 自动化开发 · 作品集
 
-> 三个可直接运行的生产级项目，覆盖数据采集、Excel 自动化、文件批处理三大高频外包场景。
+> 四个可直接运行的项目，覆盖数据采集、Excel 自动化、文件批处理、UI 还原四大高频外包场景。
 > 每个项目都经过实测验证，附带真实运行日志和产物，不是"示例代码"。
 
 ![作品集预览](作品集预览.png)
@@ -16,6 +16,7 @@
 | [GitHub 数据采集器](01-spider/) | urllib / 断点续传 | 网页数据采集、竞品分析 | 60 条数据，含限流自动恢复 |
 | [Excel 批量报表生成器](02-excel/) | pandas / openpyxl | 多表合并、清洗、汇总 | 4 表合并 219 行，输出 6 sheet |
 | [文件自动整理机器人](03-organizer/) | pathlib / shutil | 下载目录自动分类归档 | 12 文件 100% 正确归类 |
+| [UI 截图还原](04-ui-restore/) | CDP / 像素对比 | 照设计稿还原网页，可验证还原度 | 差异率 19.32% → **8.23%** |
 
 ## 目录结构
 
@@ -34,8 +35,17 @@ portfolio/
 ├── 02-excel/
 │   ├── excel_report.py
 │   └── README.md
-└── 03-organizer/
-    ├── file_organizer.py
+├── 03-organizer/
+│   ├── file_organizer.py
+│   └── README.md
+└── 04-ui-restore/
+    ├── rebuilt_tailwind.html        # Tailwind 官网首屏还原（差异 8.23%）
+    ├── rebuilt_dark.html            # 深色页面还原（差异 3.71%）
+    ├── showcase.html                # 案例展示页
+    ├── 还原案例展示.png              # 展示页渲染图
+    ├── 参考图_tailwind.png           # 还原目标
+    ├── 还原结果_tailwind.png         # 还原结果
+    ├── 方法论.md                     # 完整工作流
     └── README.md
 ```
 

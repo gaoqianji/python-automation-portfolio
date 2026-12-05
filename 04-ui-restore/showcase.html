@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>截图还原 · 案例展示</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body{
+    background:#0d1117; color:#e6edf3;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.65; width:1120px;
+  }
+  .wrap{ padding:56px 48px 64px; }
+
+  .badge{
+    display:inline-block; font-size:12px; padding:4px 13px; border-radius:20px;
+    background:rgba(188,140,255,.12); color:#bc8cff;
+    border:1px solid rgba(188,140,255,.3); margin-bottom:16px; letter-spacing:.5px;
+  }
+  h1{ font-size:38px; font-weight:700; letter-spacing:-.6px; margin-bottom:12px; }
+  h1 span{ color:#bc8cff; }
+  .sub{ color:#8b949e; font-size:16px; margin-bottom:44px; }
+
+  /* 案例块 */
+  .case{
+    background:#161b22; border:1px solid #30363d; border-radius:14px;
+    padding:28px 30px; margin-bottom:26px; position:relative; overflow:hidden;
+  }
+  .case::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:#bc8cff;
+  }
+
+  .case-head{ display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+  .case-num{
+    width:36px; height:36px; border-radius:9px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+    background:rgba(188,140,255,.15); color:#bc8cff;
+  }
+  .case h2{ font-size:21px; font-weight:650; }
+  .case-meta{ color:#8b949e; font-size:14px; margin-left:50px; margin-bottom:20px; }
+
+  /* 对比图 */
+  .compare{ display:flex; gap:14px; margin-bottom:20px; }
+  .compare figure{ flex:1; }
+  .compare img{
+    width:100%; border-radius:8px; border:1px solid #30363d; display:block;
+  }
+  .compare figcaption{
+    font-size:12.5px; color:#8b949e; margin-top:8px; text-align:center;
+  }
+
+  /* 数据条 */
+  .stats{ display:flex; gap:12px; margin-bottom:16px; }
+  .stat{
+    flex:1; background:rgba(188,140,255,.06);
+    border:1px solid #30363d; border-radius:9px;
+    padding:13px; text-align:center;
+  }
+  .stat b{ display:block; font-size:23px; color:#bc8cff; font-weight:700; }
+  .stat span{ font-size:12px; color:#8b949e; }
+
+  /* 迭代表 */
+  .iters{
+    background:#0a0e14; border:1px solid #30363d; border-radius:9px;
+    padding:14px 18px; font-family:"Cascadia Code",Consolas,monospace;
+    font-size:13px; line-height:2; color:#a5d6ff;
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .iters .drop{ color:#3fb950; }
+  .iters .rise{ color:#f0883e; }
+  .iters .dim{ color:#6e7681; }
+
+  /* 方法要点 */
+  .method{
+    background:#161b22; border:1px solid #30363d; border-radius:14px;
+    padding:28px 30px;
+  }
+  .method h2{ font-size:19px; font-weight:650; margin-bottom:18px; }
+  .pts{ display:grid; grid-template-columns:1fr 1fr; gap:11px 26px; }
+  .pt{ font-size:14px; color:#c9d1d9; display:flex; gap:9px; }
+  .pt::before{ content:'▸'; color:#bc8cff; flex-shrink:0; }
+  .pt b{ color:#e6edf3; }
+
+  footer{
+    margin-top:36px; padding-top:22px; border-top:1px solid #30363d;
+    color:#6e7681; font-size:13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="badge">UI 还原 · 像素级验证</div>
+  <h1>照着截图<span>还原网页</span></h1>
+  <p class="sub">不是"看起来像"，是给你差异率报告和热力图 —— 可验证的交付</p>
+
+  <!-- 案例 A -->
+  <div class="case">
+    <div class="case-head">
+      <div class="case-num">A</div>
+      <h2>Tailwind CSS 官网首屏</h2>
+    </div>
+    <p class="case-meta">1285×882 · 浅色主题 · 英文 · 含导航/大标题/按钮/代码窗口/浮层卡片</p>
+
+    <div class="stats">
+      <div class="stat"><b>8.23%</b><span>最终差异率</span></div>
+      <div class="stat"><b>6 轮</b><span>迭代次数</span></div>
+      <div class="stat"><b>19.32→8.23</b><span>初版 → 终版</span></div>
+    </div>
+
+    <div class="iters">
+<span class="dim">v1</span> 19.32%  <span class="dim">初版：字号过大 88px→64px、内容居中错位</span>
+<span class="dim">v2</span> <span class="rise">26.69%</span>  <span class="dim">缩字号、收窄内容区 → 反而涨了（整体上移）</span>
+<span class="dim">v3</span> 18.53%  <span class="dim">内容改左对齐 margin-left:60px</span>
+<span class="dim">v4</span> 18.59%  <span class="dim">代码窗口与浮层卡片改 flex 并排</span>
+<span class="dim">v5</span> 13.13%  <span class="dim">按钮下方间距 88→130px</span>
+<span class="drop">v6</span> <span class="drop">8.23%</span>   <span class="dim">hero padding-top 56→98px + 背景改 45° 斜线纹理</span>
+    </div>
+  </div>
+
+  <!-- 案例 B -->
+  <div class="case">
+    <div class="case-head">
+      <div class="case-num">B</div>
+      <h2>深色作品集页首屏</h2>
+    </div>
+    <p class="case-meta">1120×600 · 深色主题 · 中文 · 验证方法可复用（换主题/换语言/换结构）</p>
+
+    <div class="stats">
+      <div class="stat"><b>3.71%</b><span>首版差异率</span></div>
+      <div class="stat"><b>1 轮</b><span>迭代次数</span></div>
+      <div class="stat"><b>可复用</b><span>方法验证</span></div>
+    </div>
+
+    <div class="iters">
+<span class="dim">初版严格测量后直接写 → 一次成型</span>
+<span class="dim">关键：前置测量做扎实，首版质量就高</span>
+<span class="drop">结论：还原质量的上限取决于前期测量精度，不取决于后期改多少轮</span>
+    </div>
+  </div>
+
+  <!-- 方法要点 -->
+  <div class="method">
+    <h2>方法要点</h2>
+    <div class="pts">
+      <div class="pt"><span><b>先量后写</b>：动手前取主色、坐标、字号</span></div>
+      <div class="pt"><span><b>同尺寸对比</b>：缩放会引入 2% 假差异</span></div>
+      <div class="pt"><span><b>读热力图</b>：文字重影=整体偏移</span></div>
+      <div class="pt"><span><b>取色定位</b>：同区域色占比突变=位置错</span></div>
+      <div class="pt"><span><b>每轮改 1-2 个变量</b>：改多了互相掩盖</span></div>
+      <div class="pt"><span><b>知道何时停手</b>：8-12% 卡住多是字体渲染</span></div>
+    </div>
+  </div>
+
+  <footer>
+    工具链：CDP 抓图 · vision_crop 量取 · vision_html_screenshot 渲染 · vision_pixel_diff 验证<br>
+    交付物：HTML/CSS 源码 + 差异率报告 + 热力图
+  </footer>
+
+</div>
+</body>
+</html>
