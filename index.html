@@ -40,6 +40,7 @@
   }
   .card.c2::before{ background:var(--green); }
   .card.c3::before{ background:var(--purple); }
+  .card.c4::before{ background:#f0883e; }
 
   .card-head{ display:flex; align-items:center; gap:14px; margin-bottom:6px; }
   .num{
@@ -49,6 +50,7 @@
   }
   .c2 .num{ background:rgba(63,185,80,.15); color:var(--green); }
   .c3 .num{ background:rgba(188,140,255,.15); color:var(--purple); }
+  .c4 .num{ background:rgba(240,136,62,.15); color:#f0883e; }
   .card h2{ font-size:20px; font-weight:650; }
   .tagline{ color:var(--dim); font-size:14px; margin-bottom:18px; margin-left:48px; }
 
@@ -58,6 +60,7 @@
   .feat::before{ content:'▸'; color:var(--accent); flex-shrink:0; }
   .c2 .feat::before{ color:var(--green); }
   .c3 .feat::before{ color:var(--purple); }
+  .c4 .feat::before{ color:#f0883e; }
 
   /* 实测输出框 */
   .output{
@@ -100,8 +103,8 @@
 
   <header>
     <div class="badge">PYTHON 自动化开发</div>
-    <h1>作品集 · <span>三个生产级项目</span></h1>
-    <p class="sub">数据采集 / Excel 自动化 / 文件批处理 —— 全部实测跑通，可直接交付</p>
+    <h1>作品集 · <span>四个生产级项目</span></h1>
+    <p class="sub">数据采集 / Excel 自动化 / 文件批处理 / UI 还原 —— 全部实测跑通，可直接交付</p>
   </header>
 
   <!-- 项目1 -->
@@ -203,24 +206,58 @@
     </div>
   </div>
 
+  <!-- 项目4 -->
+  <div class="card c4">
+    <div class="card-head">
+      <div class="num">04</div>
+      <h2>UI 截图还原</h2>
+    </div>
+    <p class="tagline">不是"看起来像"，是给你差异率报告和热力图</p>
+
+    <div class="feats">
+      <div class="feat">CDP 抓图 · 固定视口精确截图</div>
+      <div class="feat">先量后写 · 取色/坐标/字号前置测量</div>
+      <div class="feat">像素对比 · 差异率 + 热力图定位偏移</div>
+      <div class="feat">知道何时停手 · 字体渲染差异不值得死磕</div>
+    </div>
+
+    <div class="output">
+<span class="dim">$ 照 Tailwind 官网首屏还原 → 6 轮迭代</span>
+v1 19.32%  初版：字号过大、内容居中错位
+v2 <span class="warn">26.69%</span>  缩字号 → 反而涨了（整体上移）
+v3 18.53%  内容改左对齐
+v4 18.59%  代码窗口与浮层卡片改并排
+v5 13.13%  按钮下方间距加大
+v6 <span class="ok">8.23%</span>   hero 顶部间距 + 斜线纹理
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>8.23%</b><span>最终差异率</span></div>
+      <div class="stat"><b>3.71%</b><span>深色页首版</span></div>
+      <div class="stat"><b>6 轮</b><span>迭代次数</span></div>
+    </div>
+  </div>
+
   <!-- 技术栈 -->
   <div class="card">
     <div class="card-head"><h2 style="font-size:17px;">技术能力</h2></div>
     <div class="stack">
-      <span class="chip">Python 3.9+</span>
+      <span class="chip">Python 3.7+</span>
       <span class="chip">pandas</span>
       <span class="chip">openpyxl</span>
-      <span class="chip">urllib / requests</span>
+      <span class="chip">urllib</span>
       <span class="chip">pathlib / shutil</span>
       <span class="chip">CLI 参数解析</span>
       <span class="chip">日志与异常处理</span>
       <span class="chip">状态持久化</span>
       <span class="chip">dry-run 安全模式</span>
+      <span class="chip">CDP 浏览器自动化</span>
+      <span class="chip">像素级视觉验证</span>
     </div>
   </div>
 
   <footer>
-    <span>三个项目全部可直接运行 · 无外部服务依赖</span>
+    <span>四个项目全部可直接运行 · 无外部服务依赖</span>
     <span>支持按需定制：改数据源 / 加字段 / 打包 exe / 加定时任务</span>
   </footer>
 
